@@ -1,8 +1,12 @@
 // 1. CONFIGURACIÓN INICIAL
-const API_KEY = 'fa3ef31ea0b78236a43a91a3b9af300c';
+const API_KEY = typeof CONFIG !== 'undefined' ? CONFIG.API_KEY : '';
 const BASE_URL = 'https://api.themoviedb.org/3';
 const IMG_URL = 'https://image.tmdb.org/t/p/w500';
 const IMG_ORIGINAL = 'https://image.tmdb.org/t/p/original';
+
+if (!API_KEY || API_KEY === 'TU_API_KEY_DE_TMDB_AQUI') {
+    console.error('⚠️ Falta configurar la API_KEY en config.js');
+}
 
 // Elementos del DOM
 const heroSection = document.getElementById('hero-section');
@@ -92,7 +96,6 @@ async function cargarPorPlataforma(providerId) {
     try {
         const resMovie = await fetch(`${urlBase}/movie?${params}`);
         const dataMovie = await resMovie.json();
-        // Si no hay resultados, imprimimos en consola para depurar
         if (dataMovie.results.length === 0) console.warn("No hay pelis para este provider");
         
         const pelis = limpiarResultados(dataMovie.results.map(i => ({...i, media_type: 'movie'})));
